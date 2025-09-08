@@ -1,0 +1,25 @@
+enum TaskStatus {
+  PENDING
+  COMPLETED
+}
+
+type Task {
+  id: ID!
+  title: String!
+  description: String
+  status: TaskStatus!
+}
+
+type Query {
+  getAllTasks: [Task!]!
+}
+
+type Mutation {
+  createTask(title: String!, description: String): Task!
+  updateTaskStatus(id: ID!, status: TaskStatus!): Task!
+}
+
+type Subscription {
+  taskCreated: Task!
+  taskUpdated: Task!
+}

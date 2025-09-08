@@ -1,0 +1,22 @@
+type Query {
+  allTasks: [TaskItem!]!
+}
+
+type Mutation {
+  createTask(title: String!, description: String): TaskItem!
+  updateTaskStatus(id: UUID!, status: TaskStatus!): TaskItem!
+}
+
+type TaskItem {
+  id: UUID!
+  title: String!
+  description: String
+  status: TaskStatus!
+}
+
+enum TaskStatus {
+  PENDING
+  COMPLETED
+}
+
+scalar UUID
